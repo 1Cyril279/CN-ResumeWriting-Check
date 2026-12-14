@@ -1,5 +1,6 @@
 import asyncio
 import json
+import os
 import subprocess
 import sys
 
@@ -157,6 +158,8 @@ def test_pdf(tmp_path):
     try:
         files.pdf("中文")
     except ValueError:
+        if os.environ.get("CN_RESUME_FONT"):
+            raise
         pytest.skip("CJK font missing")
     result = files.export(
         "# 示例\n" + ("中文 10% & A_B\n" * 90), ["pdf"], tmp_path / "test", "reportlab"

@@ -17,7 +17,7 @@
 
 ## 复现
 
-安装开发依赖后运行 python -m pytest -q 和 python scripts/smoke.py。CI 对 Ubuntu、Windows、macOS 分别运行 Python 3.11 至 3.14。字体缺失时通用 PDF 用例会标为跳过，Linux 另安装文泉驿正黑运行双入口导出和 XeLaTeX 的独立作业。输出异常时保留严格的文字比对结果。
+安装开发依赖后运行 python -m pytest -q 和 python scripts/smoke.py。CI 对 Ubuntu、Windows、macOS 分别运行 Python 3.11 至 3.14。三系统 CI 使用固定版本并校验哈希的 Noto Sans SC 测试中文 PDF 与双入口导出。Linux 另安装文泉驿正黑运行 XeLaTeX 独立作业。字体不随软件分发。输出异常时保留严格的文字比对结果。
 
 ## 边界
 
