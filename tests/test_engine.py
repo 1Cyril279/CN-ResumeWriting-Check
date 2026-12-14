@@ -146,7 +146,7 @@ def test_documents(tmp_path, task):
         "document_export", name="cv", filename="draft", formats=["docx", "md", "tex"]
     )
     assert result["files"]["docx"]["text_order_ok"]
-    assert r"85\% \& x\_y \#1" in (tmp_path / "draft.tex").read_text("utf8")
+    assert r'85\% \& x\char"005F{}y \#1' in (tmp_path / "draft.tex").read_text("utf8")
     assert (
         "error" in task("document_export", name="cv", filename="draft")["files"]["md"]
     )
@@ -276,3 +276,46 @@ def test_templates():
     assert set(d["templates"]) == {"industry", "academic", "statement"}
     for i in range(1, 21):
         assert f"R{i:02}" in d["checklist"]
+
+
+def test_challenge_is_not_evidence():
+    with pytest.raises(ValueError, match="人工验证"):
+        files.extract(
+            b"<title>Client Challenge</title><p>Check your browser</p>", ".html"
+        )
+
+
+def test_doi_metadata(monkeypatch):
+    url = "https://doi.org/10.1234/test"
+    meta = {"DOI": "10.1234/test", "title": "Synthetic title", "internal": "omit"}
+    monkeypatch.setattr(
+        files,
+        "fetch",
+        lambda u: (
+            json.dumps(meta).encode(),
+            "application/vnd.citationstyles.csl+json",
+            u,
+        ),
+    )
+    result = files.read_source(url, None, [url])
+    assert "Synthetic title" in str(result) and "omit" not in str(result)
+    meta["DOI"] = "10.1234/other"
+    with pytest.raises(ValueError, match="不符"):
+        files.read_source(url, None, [url])
+
+
+@pytest.mark.parametrize("track", ["academic", "industry"])
+def test_score_scale(track):
+    args = dict(text="材料", track=track, jd="SQL", requirements=[{"quote": "SQL"}])
+    keys = use("resume_check", **args)["checks"]
+    previous = None
+    for value, expected in [(0, 0), (0.5, 50), (1, 100)]:
+        verdicts = {
+            k: dict(value=value, quote="材料", reason="合成标尺", fix="补齐")
+            for k in keys
+        }
+        result = use("review_score", **args, judgments=verdicts, previous=previous)
+        assert result["total"] == expected
+        if previous:
+            assert result["delta"] == 50
+        previous = result

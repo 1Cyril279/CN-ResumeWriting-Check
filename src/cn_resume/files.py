@@ -30,6 +30,9 @@ def masked(text):
 
 
 def fetch(url):
+    headers = {"User-Agent": "CNResume/1.0"}
+    if urlsplit(url).hostname == "doi.org":
+        headers["Accept"] = "application/vnd.citationstyles.csl+json"
     for _ in range(5):
         u = urlsplit(url)
         if (
@@ -59,7 +62,7 @@ def fetch(url):
                 "GET",
                 quote(u.path or "/", safe="/%:@-._~")
                 + ("?" + quote(u.query, safe="=&%") if u.query else ""),
-                headers={"User-Agent": "CNResume/1.0"},
+                headers=headers,
             )
             res = conn.getresponse()
             if res.status in (301, 302, 303, 307, 308):
@@ -133,6 +136,12 @@ def extract(data, ext):
         from bs4 import BeautifulSoup
 
         html = BeautifulSoup(data, "html.parser")
+        if html.title and re.search(
+            r"client challenge|just a moment|access denied|captcha|验证访问",
+            html.title.get_text(),
+            re.I,
+        ):
+            raise ValueError("网页要求人工验证，请提供获准的本地副本")
         for elem in html.select("script,style,nav,footer"):
             elem.decompose()
         text = html.get_text("\n", strip=True)
@@ -146,6 +155,39 @@ def read_source(ref, root, urls):
         if ref not in urls:
             raise ValueError("请在启动时用 CN_RESUME_URLS 指定此完整网址")
         data, mime, final = fetch(ref)
+        if urlsplit(ref).hostname == "doi.org" and mime in (
+            "application/vnd.citationstyles.csl+json",
+            "application/json",
+        ):
+            import json
+
+            meta = json.loads(data)
+            if (
+                not meta.get("title")
+                or not meta.get("DOI")
+                or meta["DOI"].lower() != urlsplit(ref).path.lstrip("/").lower()
+            ):
+                raise ValueError("DOI 与返回元数据不符")
+            data = json.dumps(
+                {
+                    k: meta[k]
+                    for k in [
+                        "DOI",
+                        "title",
+                        "author",
+                        "issued",
+                        "container-title",
+                        "volume",
+                        "issue",
+                        "page",
+                        "type",
+                    ]
+                    if k in meta
+                },
+                ensure_ascii=False,
+                indent=2,
+            ).encode()
+            mime = "text/plain"
         ext = {
             "text/html": ".html",
             "application/pdf": ".pdf",
@@ -236,6 +278,7 @@ def tex(text):
     escapes = {c: "\\" + c for c in "#$%&_{}"}
     escapes.update(
         {
+            "_": r'\char"005F{}',
             "\\": r"\textbackslash{}",
             "~": r"\textasciitilde{}",
             "^": r"\textasciicircum{}",
