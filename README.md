@@ -4,7 +4,13 @@
 
 为实习生、应届生和学术申请者整理经历、改写简历、检查证据与生成文档。宿主模型负责提问和写作，本地引擎校验引用、记录版本并计算分数。无需另配模型密钥。
 
-**1.0.0 采用 MIT 许可证。** CLI 可独立做规则检查、存档和导出。未提供宿主逐项判断时不给综合分。分数只描述材料，不预测录用。
+**1.0.0 · [GitHub Releases](https://github.com/1Cyril279/CN-ResumeWriting-Check/releases) · [MIT](LICENSE)**
+
+ CLI 可独立做规则检查、存档和导出。未提供宿主逐项判断时不给综合分。分数只描述材料，不预测录用。
+
+## 安装
+
+从 GitHub Release 下载 Skill ZIP 和 wheel。在虚拟环境中运行 `python -m pip install "./cn_resume-1.0.0-py3-none-any.whl[docs,mcp,web]"`。需要命令行示例或参与开发时，可克隆仓库并按下文安装。包未上架 PyPI。
 
 ## 运行虚构案例
 
@@ -48,4 +54,4 @@ Get-Content examples/demo.jsonl -Encoding utf8 | .\.venv\Scripts\cn-resume.exe r
 
 ## 验收
 
-[本地候选版验收记录](docs/zh/verification.md)列出了已测范围与未验证环境。安装所有运行依赖并配置中文字体后，运行 `python scripts/smoke.py` 可在临时目录复测双入口导出。
+[验收记录](docs/zh/verification.md)列出了已测范围与未验证环境。安装所有运行依赖并配置中文字体后，运行 `python scripts/smoke.py` 可在临时目录复测双入口导出。

@@ -36,3 +36,7 @@
 先读 [规则](../../skills/cn-resume/references/rules.json)和[二十项清单](../../skills/cn-resume/references/checklist.md)。单项按缺失、部分、充分取 0、0.5、1。每维按权重平均，每项建议需原文和依据。没有 JD 时除去目标覆盖权重后归一。关键冲突传 blockers，引用不匹配或判定不齐则总分为空。重复词次数和 ATS 通过率没有自动扣分阈值。
 
 看到字段无效时核对工具 Schema。看不到文字层时提供带文本的版本。转换失败请确认选装依赖、字体与可写目录。text_order_ok 只校验去空白后的提取顺序，仍需人工检查排版和分页。
+
+## 中文 PDF 字体
+
+使用 XeLaTeX 时需安装 ctex 和中文字体。推荐安装 WenQuanYi Zen Hei，Linux 可选 fonts-wqy-zenhei。缺少该字体时仍可生成 Fandol 源码，但部分提取器会读出错误的中文编码。若文字检查失败，请更换字体并重新导出，或使用支持嵌入的中文 TTF 选择 reportlab 引擎。

@@ -37,6 +37,6 @@ jobs:
           python-version: '3.12'
       - run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-lang-chinese texlive-latex-recommended
+          sudo apt-get install -y --no-install-recommends fonts-wqy-zenhei texlive-xetex texlive-lang-chinese texlive-latex-recommended
           python -m pip install ".[docs,dev]"
           python -m pytest tests/test_render.py -v

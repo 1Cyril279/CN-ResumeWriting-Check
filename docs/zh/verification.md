@@ -1,20 +1,26 @@
-# 1.0.0rc1 本地验收记录
+# CN Resume 1.0.0 验收记录
 
-在 macOS、Python 3.14.3 下，从空虚拟环境安装候选 wheel 和 docs、web、mcp 依赖。所有运行材料皆为虚构数据。
+[当前 GitHub Actions 结果](https://github.com/1Cyril279/CN-ResumeWriting-Check/actions/workflows/ci.yml)按提交展示，发布版本应对照标签所指提交。测试使用虚构申请材料和公开书目，未提交真实个人档案。
 
-|项目|实测结果|
+## 本地验收
+
+|范围|验证内容|
 |---|---|
-|静态检查|Ruff、mypy 与 Skill 结构校验通过|
-|自动测试|24 项通过，含十类描述的无数据回归、公开网页模拟、临时模式、审批、历史版本、导出与计分|
-|独立试用|仅协助索引测试的申请者未被写成项目负责人。未把团队口述的提速或 Redis 写进个人成果|
-|MCP|官方 Python SDK 子进程 stdio 协商及 16 项工具发现成功。通过 CLI 与 MCP 分别走完示例流程|
-|导出|两条路径的 Markdown 和 TeX 源码相同。DOCX、PDF 提取文字与原文逐项核对。两份样例 PDF 的内容区域已渲染目检|
-|回退|本机 LibreOffice 生成的中文 PDF 文字层存在重复字符。自动检测后采用 ReportLab 重生成，通过复检|
-|数据|持久模式在临时测试目录验证审批和重开，未建立真实用户档案。测试未向公开站点发送简历|
+|macOS · Python 3.14.3|从独立虚拟环境安装 wheel，检查 Python 依赖、Ruff、mypy、Skill 结构与参考文件一致性|
+|自动测试|本地 30 项通过。另有 1 项 XeLaTeX 专用测试由 Linux CI 运行，检查中文、数字、下划线、百分号和特殊符号的回读|
+|真实宿主|隔离的 Codex 0.177.4 app-server 发现 cn-resume，调用 resume_check 返回 R01。官方 Python 与 TypeScript SDK 均发现 16 个 MCP 工具。TypeScript SDK 1.32.2 另完成事实确认、生成、审查和会话关闭|
+|Word|macOS 原生 Microsoft Word 打开产业、学术两个 DOCX 副本。页面 1 的标题、中文正文和字段顺序与示例相符。原生另存 PDF 未通过，项目的 PDF 走独立渲染路径|
+|导出|CLI 与 MCP 分别生成两份简历。Markdown、TeX 源码逐字节一致，DOCX、PDF 比较提取顺序并目检 PDF。LibreOffice 在本机生成的部分中文文字层异常，自动复检后改用 ReportLab|
+|来源|公开网页、GitHub 仓库和 DOI 各实测一例。DOI 10.1038/nature14539 返回匹配的书目及标题 Deep learning。网页验证提示不能作为证据|
+|历史与隐私|测试覆盖临时会话、持久审批、历史快照、选择性同步、过期引用、备份还原防覆盖和仅在导出时回填联系信息|
+|评分|产业与学术两轨分别验证全缺失、部分、充分的合成标尺为 0、50、100。缺失评审或关键冲突暂停总分，目标变更时不展示分差。无评价录用概率的含义|
 
-## 仍需核实
+## 复现
 
-- 评分权重为初值。自动测试中的十类简述只检查无证据时的机械行为，不能替代多宿主人工评测。二十项风险由规则提示与宿主逐条复核共同覆盖。
-- 尚未覆盖 Windows、Linux、其他 Python 版本、原生 Microsoft Word、XeLaTeX、Claude Desktop 或完整 Codex 安装会话。当前输出 .tex 源码，学术示例 PDF 由通用渲染器生成。
-- 公开网页仅验证模拟响应与访问边界。不同网站、扫描件、复杂 PDF 的识别质量需要另行验证。
-- 未发布 GitHub、PyPI 或 MCP Registry。注册信息为候选元数据，正式分发需要验证包名、命名空间、依赖和发布权限。
+安装开发依赖后运行 python -m pytest -q 和 python scripts/smoke.py。CI 对 Ubuntu、Windows、macOS 分别运行 Python 3.11 至 3.14。字体缺失时通用 PDF 用例会标为跳过，Linux 另安装文泉驿正黑运行双入口导出和 XeLaTeX 的独立作业。输出异常时保留严格的文字比对结果。
+
+## 边界
+
+- 评分初始权重属于公开写作规则。合成样本检查计算，不代表真实招聘结果或不同模型的判断一致性。二十类风险由确定性提示与宿主复核共同处理。
+- 未实测 Claude Desktop。SDK 测试不能代替该客户端。不同网站、复杂文档和自选字体仍需用户复核。扫描件需先提供文字版。
+- 此次仅发布 GitHub。server.json 是注册准备材料，未在 PyPI 或 MCP Registry 上架。

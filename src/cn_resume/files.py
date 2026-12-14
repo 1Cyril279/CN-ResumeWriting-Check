@@ -287,6 +287,11 @@ def tex(text):
     body = [
         r"\documentclass[UTF8,11pt,fontset=fandol]{ctexart}",
         r"\usepackage[a4paper,margin=20mm]{geometry}",
+        r"\XeTeXgenerateactualtext=1",
+        r"\IfFontExistsTF{WenQuanYi Zen Hei}{%",
+        r"\setCJKmainfont[AutoFakeBold=2]{WenQuanYi Zen Hei}%",
+        r"\setCJKsansfont[AutoFakeBold=2]{WenQuanYi Zen Hei}%",
+        r"}{}",
         r"\pagestyle{empty}\setlength{\parindent}{0pt}\sloppy\begin{document}",
     ]
     for level, s in lines(text):

@@ -319,3 +319,33 @@ def test_score_scale(track):
         if previous:
             assert result["delta"] == 50
         previous = result
+
+
+def test_backup_roundtrip(tmp_path, monkeypatch):
+    from cn_resume import cli
+
+    monkeypatch.setattr(store, "directory", lambda: tmp_path)
+    source = store.Store("original")
+    with source.db:
+        source.append("fact", "role", {"value": "测试"}, 0)
+    source.db.close()
+    backup = tmp_path / "portable.db"
+    cli.archive("original", backup)
+    cli.restore("copy", backup)
+    with pytest.raises(FileExistsError):
+        cli.restore("copy", backup)
+    restored = store.Store("copy")
+    assert restored.latest("fact", "role")["value"] == "测试"
+    restored.db.close()
+
+
+def test_reread_changed_citation(task):
+    def update(value, rev):
+        p = task("fact_propose", name="score", value=value, expected=rev)
+        task("fact_confirm", id=p["id"])
+
+    update("第一次", 0)
+    preview = task("draft_save", name="proposal", template="{{score}}")
+    update("第二次", 1)
+    with pytest.raises(AssertionError, match="重新预览"):
+        task("draft_save", id=preview["id"])
