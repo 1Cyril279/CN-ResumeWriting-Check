@@ -1,0 +1,4 @@
+interface:
+  display_name: "双轨简历 · CN Resume"
+  short_description: "从真实经历生成求职简历与学术 CV，审查证据并准备面试"
+  default_prompt: "使用 $cn-resume 根据我的材料整理经历，先指出需要核实的事实。"

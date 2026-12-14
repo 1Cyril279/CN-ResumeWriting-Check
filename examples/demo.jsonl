@@ -1,0 +1,11 @@
+{"tool":"session_start"}
+{"tool":"fact_propose","args":{"name":"test","value":"对比索引调整前后的查询计划，提交回归测试记录。","context":"虚构课程项目，个人负责测试"}}
+{"tool":"fact_confirm","args":{"id":"$last"}}
+{"tool":"draft_save","args":{"name":"backend","template":"# 林同学\n后端开发实习 · demo@example.org\n## 教育背景\n示例大学 · 信息管理 · 预计 2027.06 毕业\n## 课程项目\n图书管理系统 | 索引测试\n{{test}}\n## 技能\nSQL · 检查查询计划与索引使用情况"}}
+{"tool":"draft_save","args":{"id":"$last"}}
+{"tool":"target_map","args":{"jd":"需要 SQL，Redis 优先","requirements":[{"quote":"SQL"},{"quote":"Redis","required":false}],"text":"SQL · 检查查询计划与索引使用情况"}}
+{"tool":"document_export","args":{"name":"backend","filename":"industry","formats":["md","docx","pdf","tex"]}}
+{"tool":"draft_save","args":{"name":"research","track":"academic","template":"# 林同学\n示例大学 · demo@example.org\n## 研究兴趣\n数据库查询优化与索引选择\n## 研究训练\n课程项目 | 图书管理系统\n{{test}}\n## 局限与后续工作\n当前材料未记录负载条件，拟在统一环境中复测。"}}
+{"tool":"draft_save","args":{"id":"$last"}}
+{"tool":"document_export","args":{"name":"research","filename":"academic","formats":["md","docx","pdf","tex"]}}
+{"tool":"session_close"}

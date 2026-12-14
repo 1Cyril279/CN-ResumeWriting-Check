@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "cn-resume": {
+      "command": "/absolute/path/to/.venv/bin/cn-resume-mcp",
+      "env": {
+        "CN_RESUME_ROOT": "/absolute/path/to/selected-inputs",
+        "CN_RESUME_OUT": "/absolute/path/to/exports"
+      }
+    }
+  }
+}
